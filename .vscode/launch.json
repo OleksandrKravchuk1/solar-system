@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug lab3",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/lab3.exe",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "D:/jetbrains/CLion 2025.3.2/bin/gdb/win/x64/bin/gdb.exe",
+      "externalConsole": false,
+      "preLaunchTask": "CMake: build"
+    }
+  ]
+}
