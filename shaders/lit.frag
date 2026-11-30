@@ -13,6 +13,7 @@ struct PointLight {
 in vec3 vWorldPos;
 in vec3 vNormal;
 in vec2 vUV;
+in vec3 vColor;
 
 uniform sampler2D uTexture;
 uniform vec3 uViewPos;
@@ -27,10 +28,11 @@ uniform vec3 uEmissiveColor;
 out vec4 FragColor;
 
 void main() {
-    vec3 albedo = texture(uTexture, vUV).rgb;
+    vec3 albedo = texture(uTexture, vUV).rgb * vColor;
 
     if (uEmissive) {
-        FragColor = vec4(albedo * uEmissiveColor, 1.0);
+        float facing = max(dot(normalize(vNormal), normalize(uViewPos - vWorldPos)), 0.0);
+        FragColor = vec4(albedo * uEmissiveColor * (0.55 + 0.45 * facing), 1.0);
         return;
     }
 
