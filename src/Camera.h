@@ -2,7 +2,6 @@
 
 #include <glm/glm.hpp>
 
-// Вільна 3D-камера (FPS-стиль): WASD + миша, колесо: zoom
 class Camera {
 public:
     explicit Camera(glm::vec3 position = {0.0f, 3.0f, 12.0f});
@@ -13,7 +12,7 @@ public:
 
     enum class Move { Forward, Backward, Left, Right, Up, Down };
     void move(Move dir, float dt);
-    void rotate(float dx, float dy);   // зміщення миші в пікселях
+    void rotate(float dx, float dy);
     void zoom(float scrollY);
 
     float speed = 6.0f;

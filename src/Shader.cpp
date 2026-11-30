@@ -33,7 +33,7 @@ GLuint compile(GLenum type, const std::string& path) {
     return s;
 }
 
-} // namespace
+}
 
 Shader::Shader(const std::string& vertPath, const std::string& fragPath,
                const std::string& geomPath) {

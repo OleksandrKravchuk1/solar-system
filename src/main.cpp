@@ -183,10 +183,7 @@ int main()
     auto sphere = Mesh::sphere();
     auto cube = Mesh::cube();
 
-    // Масштаби умовні: справжні відстані завеликі, щоб усе вмістилось на екрані.
-    // Батько має стояти в таблиці раніше за дитину.
     const std::vector<Body> bodies = {
-        // назва     текстура                 радіус орбіта швидк. оберт  нахил  старт  батько
         {"Mercury", "2k_mercury.jpg",          0.25f,  6.0f, 1.60f, 0.5f,   0.0f, 0.0f},
         {"Venus",   "2k_venus_surface.jpg",    0.55f,  8.5f, 1.17f, 0.3f, 177.0f, 2.1f},
         {"Earth",   "2k_earth_daymap.jpg",     0.60f, 11.0f, 1.00f, 2.0f,  23.4f, 4.0f},
@@ -201,7 +198,6 @@ int main()
     Texture sunTex(asset("assets/textures/2k_sun.jpg"), {1.0f, 0.85f, 0.3f}, {1.0f, 0.6f, 0.1f});
     Texture whiteTex(asset("assets/textures/__none__"), {1, 1, 1}, {1, 1, 1});
 
-    // Текстура i-го тіла лежить у textures[i]
     std::vector<std::unique_ptr<Texture>> textures;
     for (const Body &b : bodies)
       textures.push_back(std::make_unique<Texture>(asset("assets/textures/" + b.texture)));
@@ -248,7 +244,6 @@ int main()
       lit.setFloat("uShininess", 32.0f);
       uploadLights(lit, lights);
 
-      // Сонце (світиться само)
       lit.setBool("uEmissive", true);
       lit.setVec3("uEmissiveColor", {1.0f, 1.0f, 1.0f});
       sunTex.bind(0);
@@ -256,17 +251,14 @@ int main()
                glm::rotate(sunFrame, simTime * 0.1f, glm::vec3(0, 1, 0)) *
                    glm::scale(glm::mat4(1.0f), glm::vec3(3.0f)));
 
-      // Маяк (світиться само)
       lit.setVec3("uEmissiveColor", lights[1].color * 1.5f);
       whiteTex.bind(0);
       drawMesh(lit, *cube,
                beaconFrame * glm::rotate(glm::mat4(1.0f), simTime * 2.0f, glm::vec3(1, 1, 0)) *
                    glm::scale(glm::mat4(1.0f), glm::vec3(0.35f)));
 
-      // Освітлені об'єкти
       lit.setBool("uEmissive", false);
 
-      // frames[i]: система координат i-го тіла; діти будують свою орбіту від неї
       std::vector<glm::mat4> frames(bodies.size());
       for (size_t i = 0; i < bodies.size(); ++i)
       {

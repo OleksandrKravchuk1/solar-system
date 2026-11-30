@@ -12,7 +12,6 @@ struct Vertex {
     glm::vec2 uv;
 };
 
-// Геометрія на GPU: VAO + VBO + EBO
 class Mesh {
 public:
     Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned>& indices);
@@ -23,11 +22,9 @@ public:
 
     void draw() const;
 
-    // Процедурні примітиви
     static std::unique_ptr<Mesh> sphere(int stacks = 48, int slices = 48);
     static std::unique_ptr<Mesh> cube();
 
-    // Модель з файлу .obj (через tinyobjloader); nullptr, якщо не вдалося
     static std::unique_ptr<Mesh> loadObj(const std::string& path);
 
 private:

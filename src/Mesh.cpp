@@ -50,9 +50,9 @@ std::unique_ptr<Mesh> Mesh::sphere(int stacks, int slices) {
     const float pi = glm::pi<float>();
 
     for (int i = 0; i <= stacks; ++i) {
-        const float phi = pi * i / stacks;              // 0..pi (від північного полюса)
+        const float phi = pi * i / stacks;
         for (int j = 0; j <= slices; ++j) {
-            const float theta = 2.0f * pi * j / slices; // 0..2pi
+            const float theta = 2.0f * pi * j / slices;
             glm::vec3 n{std::sin(phi) * std::cos(theta), std::cos(phi),
                         std::sin(phi) * std::sin(theta)};
             v.push_back({n, n, {1.0f - float(j) / slices, 1.0f - float(i) / stacks}});
@@ -73,7 +73,7 @@ std::unique_ptr<Mesh> Mesh::cube() {
                                   {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}};
     for (const auto& n : normals) {
         const glm::vec3 u = std::abs(n.y) > 0.5f ? glm::vec3(1, 0, 0) : glm::vec3(0, 1, 0);
-        const glm::vec3 s = glm::cross(u, n);   // друга вісь грані (обхід проти год. стрілки)
+        const glm::vec3 s = glm::cross(u, n);
         const auto base = static_cast<unsigned>(v.size());
         v.push_back({(n - s - u) * 0.5f, n, {0, 0}});
         v.push_back({(n + s - u) * 0.5f, n, {1, 0}});

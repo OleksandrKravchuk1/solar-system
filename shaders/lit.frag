@@ -1,13 +1,11 @@
 #version 330 core
 
-// Освітлення Блінна-Фонга з кількома точковими джерелами
 #define MAX_LIGHTS 8
 
 struct PointLight {
     vec3 position;
     vec3 color;
     float intensity;
-    // затухання: 1 / (1 + linear*d + quadratic*d^2)
     float linear;
     float quadratic;
 };
@@ -21,9 +19,9 @@ uniform vec3 uViewPos;
 uniform int uLightCount;
 uniform PointLight uLights[MAX_LIGHTS];
 
-uniform float uAmbient;        // фонове освітлення
+uniform float uAmbient;
 uniform float uShininess;
-uniform bool uEmissive;        // об'єкт сам світиться (сонце): освітлення не рахуємо
+uniform bool uEmissive;
 uniform vec3 uEmissiveColor;
 
 out vec4 FragColor;

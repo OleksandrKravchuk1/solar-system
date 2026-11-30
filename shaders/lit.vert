@@ -7,7 +7,7 @@ layout(location = 2) in vec2 aUV;
 uniform mat4 uModel;
 uniform mat4 uView;
 uniform mat4 uProjection;
-uniform mat3 uNormalMatrix;   // transpose(inverse(mat3(model)))
+uniform mat3 uNormalMatrix;
 
 out vec3 vWorldPos;
 out vec3 vNormal;

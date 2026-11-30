@@ -4,7 +4,6 @@
 #include <glad/glad.h>
 #include <glm/glm.hpp>
 
-// Шейдерна програма: vertex + fragment (+ необов'язковий geometry)
 class Shader {
 public:
     Shader(const std::string& vertPath, const std::string& fragPath,
