@@ -19,6 +19,8 @@ struct Body
   float startAngle;
   int parent = -1;
   std::string model;
+  bool facesParent = false;
+  bool doubleSided = false;
 };
 
 struct BodyAssets

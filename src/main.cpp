@@ -130,6 +130,7 @@ int main()
     const std::vector<Body> bodies = {
         {"Earth", "2k_earth_daymap.jpg", 1.20f, 14.0f, 0.30f, 1.0f, 23.4f, 4.0f, -1, "earth/earth.obj"},
         {"Moon", "2k_moon.jpg", 0.35f, 3.5f, 0.90f, 0.9f, 0.0f, 0.0f, 0, "moon/moon.obj"},
+        {"ISS", "", 0.12f, 2.6f, 2.2f, 0.0f, 0.0f, 0.0f, 0, "station/station.obj", true, true},
     };
 
     Texture whiteTex(glm::vec3(1.0f));
@@ -206,7 +207,12 @@ int main()
 
         const BodyAssets &a = bodyAssets[i];
         (a.texture ? *a.texture : whiteTex).bind(0);
+
+        if (b.doubleSided)
+          glDisable(GL_CULL_FACE);
         drawMesh(lit, a.model ? *a.model : *sphere, bodyModel(b, simTime, frames[i]));
+        if (b.doubleSided)
+          glEnable(GL_CULL_FACE);
       }
 
       glfwSwapBuffers(window);
