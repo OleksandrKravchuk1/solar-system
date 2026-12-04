@@ -23,7 +23,7 @@ namespace
 
   struct InputState
   {
-    Camera camera{glm::vec3(0.0f, 12.0f, 50.0f)};
+    Camera camera{glm::vec3(0.0f, 1.0f, 32.0f)};
     bool mouseCaptured = true;
     bool firstMouse = true;
     double lastX = 0, lastY = 0;
@@ -128,15 +128,8 @@ int main()
     auto cube = Mesh::cube();
 
     const std::vector<Body> bodies = {
-        {"Mercury", "2k_mercury.jpg", 0.25f, 6.0f, 1.60f, 0.5f, 0.0f, 0.0f},
-        {"Venus", "2k_venus_surface.jpg", 0.55f, 8.5f, 1.17f, 0.3f, 177.0f, 2.1f, -1, "venus/venus.obj"},
-        {"Earth", "2k_earth_daymap.jpg", 0.60f, 11.0f, 1.00f, 2.0f, 23.4f, 4.0f, -1, "earth/earth.obj"},
-        {"Moon", "2k_moon.jpg", 0.16f, 1.2f, 3.00f, 3.0f, 0.0f, 0.0f, 2, "moon/moon.obj"},
-        {"Mars", "2k_mars.jpg", 0.40f, 14.0f, 0.80f, 1.9f, 25.2f, 1.0f, -1, "mars/mars.obj"},
-        {"Jupiter", "2k_jupiter.jpg", 1.50f, 19.0f, 0.44f, 4.5f, 3.1f, 5.3f, -1, "jupiter/jupiter.obj"},
-        {"Saturn", "2k_saturn.jpg", 1.25f, 25.0f, 0.32f, 4.2f, 26.7f, 2.8f},
-        {"Uranus", "2k_uranus.jpg", 0.90f, 30.5f, 0.22f, 2.8f, 97.8f, 0.6f},
-        {"Neptune", "2k_neptune.jpg", 0.85f, 35.0f, 0.18f, 3.0f, 28.3f, 3.7f, -1, "neptune/neptune.obj"},
+        {"Earth", "2k_earth_daymap.jpg", 1.20f, 14.0f, 0.30f, 1.0f, 23.4f, 4.0f, -1, "earth/earth.obj"},
+        {"Moon", "2k_moon.jpg", 0.35f, 3.5f, 0.90f, 0.9f, 0.0f, 0.0f, 0, "moon/moon.obj"},
     };
 
     Texture whiteTex(glm::vec3(1.0f));
@@ -146,6 +139,7 @@ int main()
       bodyAssets.push_back(loadBodyAssets(b));
 
     auto sunModel = Mesh::loadObj(asset("assets/models/sun/sun.obj"));
+    Texture sunTex(asset("assets/models/sun/sun.png"));
 
     float simTime = 0.0f;
     float lastFrame = static_cast<float>(glfwGetTime());
@@ -190,8 +184,8 @@ int main()
       uploadLights(lit, lights);
 
       lit.setBool("uEmissive", true);
-      lit.setVec3("uEmissiveColor", {0.8f, 0.4657f, 0.0227f});
-      whiteTex.bind(0);
+      lit.setVec3("uEmissiveColor", {1.0f, 1.0f, 1.0f});
+      sunTex.bind(0);
       drawMesh(lit, sunModel ? *sunModel : *sphere,
                glm::rotate(sunFrame, simTime * 0.1f, glm::vec3(0, 1, 0)) *
                    glm::scale(glm::mat4(1.0f), glm::vec3(3.0f)));
