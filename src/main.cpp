@@ -15,6 +15,7 @@
 #include "render/Mesh.h"
 #include "render/Shader.h"
 #include "render/Texture.h"
+#include "render/Cubemap.h"
 
 namespace
 {
@@ -123,6 +124,16 @@ int main()
   try
   {
     Shader lit(asset("shaders/lit.vert"), asset("shaders/lit.frag"));
+    Shader skyShader(asset("shaders/skybox.vert"), asset("shaders/skybox.frag"));
+
+    Cubemap skybox({
+        asset("assets/skybox/right.png"),
+        asset("assets/skybox/left.png"),
+        asset("assets/skybox/top.png"),
+        asset("assets/skybox/bottom.png"),
+        asset("assets/skybox/front.png"),
+        asset("assets/skybox/back.png"),
+    });
 
     auto sphere = Mesh::sphere();
     auto cube = Mesh::cube();
@@ -214,6 +225,19 @@ int main()
         if (b.doubleSided)
           glEnable(GL_CULL_FACE);
       }
+
+      glDepthFunc(GL_LEQUAL);
+      glDisable(GL_CULL_FACE);
+
+      skyShader.use();
+      skyShader.setMat4("uView", glm::mat4(glm::mat3(view)));
+      skyShader.setMat4("uProjection", proj);
+      skyShader.setInt("uSkybox", 0);
+      skybox.bind(0);
+      cube->draw();
+
+      glEnable(GL_CULL_FACE);
+      glDepthFunc(GL_LESS);
 
       glfwSwapBuffers(window);
     }

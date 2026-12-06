@@ -44,6 +44,7 @@ add_executable(lab3
         src/main.cpp
         src/scene/Body.cpp
         src/render/Camera.cpp
+        src/render/Cubemap.cpp
         src/render/Light.cpp
         src/render/Mesh.cpp
         src/render/Shader.cpp

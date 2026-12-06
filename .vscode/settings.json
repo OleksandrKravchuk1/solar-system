@@ -15,6 +15,7 @@
   },
   "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
   "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "C_Cpp.default.compilerPath": "D:/jetbrains/CLion 2025.3.2/bin/mingw/bin/g++.exe",
   "files.associations": {
     "*.vert": "glsl",
     "*.frag": "glsl",
